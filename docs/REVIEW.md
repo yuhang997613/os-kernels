@@ -189,7 +189,9 @@ an inference from output.
 | 18 | `make build-status` (kernel_module, WSL) | 0 | `KERNEL_BUILD_SKIPPED KDIR=… absent` |
 | 19 | `make` (weave_os_kernel, WSL) | 0 | `.elf` 37,200 B, `.bin` 16,428 B |
 | 20 | `qemu-system-i386 -kernel weave_os_kernel.elf …` (5 s) | 0* | boot banner, 4 procs, PIT, `[sched]` lines, phase evolution |
-| 21 | `python verify.py` (after changes) | 0 | `PASS` |
+| 21 | `make verify`, `make core`, `make module` (WSL, root Makefile) | 0 / 0 / 0 | PASS; 12 tests; 48 lint + 23 assertions + `KERNEL_BUILD_SKIPPED` |
+| 22 | `make kernel` (nested checkout, WSL nightly + rust-src) | 101 | excluded-crate workspace walk-up (F-01 artefact); recipe verified in a fresh-clone copy instead (rows 11–13) |
+| 23 | `python verify.py` (after changes) | 0 | `PASS` |
 
 \* The QEMU run was bounded by `timeout 5` and piped through `head`; exit 0
 reflects the pipeline, while the captured serial output is the evidence that

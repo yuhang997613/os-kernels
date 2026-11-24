@@ -12,6 +12,11 @@
 # Makefile omits --target and -Z build-std, which makes the build fail with a
 # panic-strategy mismatch (see docs/REVIEW.md F-03). These are the flags that
 # were verified to produce a linked ELF.
+#
+# NOTE: `make kernel` requires a standalone clone. Inside the enclosing
+# WeaveSummer tree the excluded kernel crate is not a member of any workspace,
+# so cargo walks up and exits with "current package believes it's in a
+# workspace when it's not" (docs/REVIEW.md F-01).
 
 # `python3` is the portable name on Linux CI and WSL; override on hosts where
 # only `python` exists (make verify PYTHON=python).

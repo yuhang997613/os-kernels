@@ -131,8 +131,8 @@ Toolchains actually present in the verification environment:
 | `weave-os-core` tests | stable cargo | `cargo test --offline` | **Yes** — 12 passed, 0 failed (Windows and WSL) |
 | `weave-os-core` scenario | stable cargo | `cargo run --offline --bin scenario` | **Yes** — exit 0 |
 | `weave-os-core` service | stable cargo | `cargo run --offline --bin serve` + pipe | **Yes** — exit 0, `OK` replies |
-| `weave-os-kernel` type-check | nightly + `rust-src` + build-std | `cargo +nightly check --release --target x86_64-weaveos.json -Zjson-target-spec -Zbuild-std=core,panic_abort` | **Yes** — exit 0, 5 warnings |
-| `weave-os-kernel` image | same | explicit `--target` + `-Zbuild-std=core,panic_abort` with `boot.o` in `RUSTFLAGS` | **Yes** — 188,808-byte `elf64-x86-64`, exit 0 |
+| `weave-os-kernel` type-check | nightly + `rust-src` + build-std | `cargo +nightly check --release --target x86_64-weaveos.json -Zjson-target-spec -Zbuild-std=core,panic_abort` (fresh-clone copy) | **Yes** — exit 0, 5 warnings |
+| `weave-os-kernel` image | same | explicit `--target` + `-Zbuild-std=core,panic_abort` with `boot.o` in `RUSTFLAGS` (fresh-clone copy) | **Yes** — 188,808-byte `elf64-x86-64`, exit 0 |
 | `weave-os-kernel` boot | QEMU | `qemu-system-x86_64 -kernel kernel.bin …` | **No** — QEMU rejects the ELF64 multiboot image and the flat binary |
 | `weave_os_kernel` (C) build | gcc `-m32 -ffreestanding -nostdlib` | `make` in `weave_os_kernel/` | **Yes** — `.elf` 37,200 B, `.bin` 16,428 B, exit 0 |
 | `weave_os_kernel` (C) boot | QEMU i386 | `qemu-system-i386 -kernel weave_os_kernel.elf -serial stdio -display none` | **Yes** — boot banner, 4 procs, RR `[sched]` lines |
@@ -211,9 +211,16 @@ make -C weave_os_kernel
 qemu-system-i386 -kernel weave_os_kernel/weave_os_kernel.elf \
   -serial stdio -display none
 
-# 6. Optional: nightly Rust kernel image (documented corrected command).
-make kernel        # root Makefile; produces a 64-bit ELF, does not boot under QEMU here
+# 6. Optional: nightly Rust kernel image (standalone checkout only).
+make kernel        # produces a 64-bit ELF; see the checkout note below
 ```
+
+The nightly kernel target requires a **standalone clone**. Inside the
+WeaveSummer tree this export is nested, and cargo resumes walking up past the
+excluded `weave-os-kernel` crate to the monorepo manifest, so `make kernel`
+stops with the workspace error from F-01 (exit 101). CI checks out a fresh
+tree, where the same recipe builds successfully; the image was verified in
+such a fresh-clone copy (188,808-byte ELF).
 
 Expected `verify.py` output:
 
@@ -257,6 +264,11 @@ nightly-only profile settings never leak into stable-cargo commands.
 - **`weave-os-kernel/Makefile` is broken as committed** (missing `--target`
   and `-Zbuild-std`); use the root `make kernel` target. The file is
   provenance-locked and intentionally not edited.
+- **`make kernel` does not work inside this nested checkout.** Cargo walks up
+  to the enclosing WeaveSummer workspace because the excluded kernel crate is
+  not a member anywhere; the target exits 101 with the F-01 error. It works in
+  a fresh clone (and in CI). This is an artefact of the review workspace, not
+  of a normal clone.
 - **The Linux module is in-tree only and still missing a header.**
   `kernel_state.h` is generated in the monorepo and absent here, so even an
   in-tree build of this export would fail; the historical QEMU boot evidence

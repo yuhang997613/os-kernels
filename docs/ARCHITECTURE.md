@@ -190,7 +190,7 @@ no physical backing: this is a VMA bookkeeping model, not an MMU.
 A wave message is a 22-byte header plus a complex vector:
 
 ```
-s32? no: u32 sender | u32 receiver | u8 type | u8 coherence·255 |
+u32 sender | u32 receiver | u8 type | u8 coherence·255 |
 f64 timestamp_seconds (big-endian) | 4-byte message id
 ```
 
