@@ -1,0 +1,11 @@
+[package]
+name = "weave-os-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["WeaveSummer Authors"]
+description = "Weave Summer OS kernel core in native Rust — behavior-aligned port of weave_summer_os/kernel (process/scheduler/memory/ipc/syscall)"
+
+[lib]
+name = "weave_os_core"
+path = "src/lib.rs"

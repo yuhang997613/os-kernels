@@ -1,0 +1,25 @@
+cargo-features = ["panic-immediate-abort"]
+
+[package]
+name = "weave-os-kernel"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["WeaveSummer Authors"]
+description = "Weave OS bare-metal microkernel - freestanding Rust x86_64 port of weave_os_kernel (C/asm)"
+
+# Freestanding kernel: no std, no libc, no deps. Built against the custom
+# target x86_64-weaveos.json with cargo +nightly build -Z build-std (see
+# .cargo/config.toml and Makefile). Listed under [workspace].exclude in the
+# monorepo root manifest so it builds standalone with its own target/config.
+
+[profile.release]
+opt-level = 2
+panic = "immediate-abort"
+lto = true
+codegen-units = 1
+debug = true
+
+[profile.dev]
+opt-level = 1
+panic = "immediate-abort"

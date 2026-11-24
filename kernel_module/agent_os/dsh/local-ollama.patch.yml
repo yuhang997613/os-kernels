@@ -1,0 +1,78 @@
+# agent_os/dsh/local-ollama.patch.yml
+#
+# 把本地 Ollama 声明成一条 pi-ai 路由 —— **纯配置, 零代码改动**.
+#
+# 依据 (dsh-llm-pi-ai 契约): "a route pi-ai does not ship is declared outright,
+# so an OpenAI-compatible gateway, a self-hosted server, or a provider newer than the
+# installed catalog is configuration rather than a code change."
+#
+# 四个组件, 每个都有实测依据:
+#   1. 禁用 settings 层 — 否则 ~/.dsh/settings.yaml 里的
+#      agent-default-model: deepseek-official 会盖掉本文件的组合值.
+#      实测: 不禁用时, baseURL 指向空端口 19999 仍能正常回答.
+#   2. apiKeyEnv — 手声明路由不能省略 key.
+#      实测: 省略时 PI_AI_ERROR: No API key for provider: ollama-local.
+#      本地服务器不校验 Authorization, 任意非空值即可.
+#   3. 禁用工具插件 — llama3:8b 不支持工具调用.
+#      实测: Ollama 返回 400 "does not support tools".
+#      (这是模型能力限制, 不是桥接问题 — 换一个支持工具的模型即可移除本段)
+#   4. agent-default-model — 把默认模型指向该路由
+
+- id: settings
+  disabled: true
+
+
+- id: llm-pi-ai
+  config:
+    providers:
+      ollama-local:
+        displayName: Local Ollama (agent_os endpoint)
+        api: openai-completions
+        baseURL: http://127.0.0.1:11434/v1
+        apiKeyEnv: OLLAMA_API_KEY
+        models:
+          - id: llama3:8b
+            name: Llama 3 8B (local)
+            contextWindow: 8192
+            maxTokens: 2048
+
+- id: agent-default-model
+  config:
+    provider: ollama-local
+    model: llama3:8b
+
+# —— 无工具变体: llama3:8b 不支持 tools ——
+- id: tool-bash
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-jobs
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-fs-search
+  disabled: true
+- id: tool-skill
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-subagent-list-agents
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-subagent-report
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: tool-todo
+  disabled: true
+- id: tool-goal
+  disabled: true
+- id: tool-ralph
+  disabled: true
+- id: tool-str-replace-editor
+  disabled: true
+- id: tool-web
+  disabled: true

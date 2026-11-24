@@ -1,0 +1,465 @@
+{
+ "repo": "os-kernels",
+ "source": "WeaveSummer monorepo",
+ "source_commit": "a68ec4a0ce57ee1e455592095faafa563aa9da41",
+ "extracted": "2026-11-25T00:48:08+0800",
+ "file_count": 65,
+ "total_bytes": 434901,
+ "files": [
+  {
+   "path": "kernel_module/cpbl_kernel.c",
+   "source_path": "kernel_module/cpbl_kernel.c",
+   "size": 7068,
+   "source_sha256": "36439b199b14f917e87079a384462bbe4e7890084b9162a93752cf1c5385d845",
+   "sha256": "36439b199b14f917e87079a384462bbe4e7890084b9162a93752cf1c5385d845"
+  },
+  {
+   "path": "kernel_module/cpbl_kernel.h",
+   "source_path": "kernel_module/cpbl_kernel.h",
+   "size": 4033,
+   "source_sha256": "ae7d50c3bf66e8306e7ebccc21713437a51af650778a1d9c6cba304aecf9e34c",
+   "sha256": "ae7d50c3bf66e8306e7ebccc21713437a51af650778a1d9c6cba304aecf9e34c"
+  },
+  {
+   "path": "kernel_module/ISA_AUDIT_v21.md",
+   "source_path": "kernel_module/ISA_AUDIT_v21.md",
+   "size": 5365,
+   "source_sha256": "60797ddca7f45f07be5d9f1cd1b595b9eb8fef17398daa835b3f4752c083246b",
+   "sha256": "60797ddca7f45f07be5d9f1cd1b595b9eb8fef17398daa835b3f4752c083246b"
+  },
+  {
+   "path": "kernel_module/KERNEL_EVIDENCE_AUDIT.md",
+   "source_path": "kernel_module/KERNEL_EVIDENCE_AUDIT.md",
+   "size": 8542,
+   "source_sha256": "2a1563a1827afbfa01dfe314d2cbb4ea233ba4ee9a730884318b4fb534dd530c",
+   "sha256": "2a1563a1827afbfa01dfe314d2cbb4ea233ba4ee9a730884318b4fb534dd530c"
+  },
+  {
+   "path": "kernel_module/kernel_module_benchmark.py",
+   "source_path": "kernel_module/kernel_module_benchmark.py",
+   "size": 25208,
+   "source_sha256": "3d19661cb1987ebe4847b9c3a55f9ae72546318d41f390608888b3d661cc1d57",
+   "sha256": "3d19661cb1987ebe4847b9c3a55f9ae72546318d41f390608888b3d661cc1d57"
+  },
+  {
+   "path": "kernel_module/kuramoto_math.c",
+   "source_path": "kernel_module/kuramoto_math.c",
+   "size": 9632,
+   "source_sha256": "10a453998696680758868e4ab41513ea95b2fc082e21a78616e693dbded491d5",
+   "sha256": "10a453998696680758868e4ab41513ea95b2fc082e21a78616e693dbded491d5"
+  },
+  {
+   "path": "kernel_module/kuramoto_math.h",
+   "source_path": "kernel_module/kuramoto_math.h",
+   "size": 6306,
+   "source_sha256": "fa929aff0d60315f0ed52d34f2b85081f3ec7122c61fd100a4d76e21ee2398fa",
+   "sha256": "fa929aff0d60315f0ed52d34f2b85081f3ec7122c61fd100a4d76e21ee2398fa"
+  },
+  {
+   "path": "kernel_module/kuramoto_sched.c",
+   "source_path": "kernel_module/kuramoto_sched.c",
+   "size": 21604,
+   "source_sha256": "3d9a9eae95b9a9866ca12e6accdfd2b43112817a7a7898cbd5388f16177b9ed8",
+   "sha256": "3d9a9eae95b9a9866ca12e6accdfd2b43112817a7a7898cbd5388f16177b9ed8"
+  },
+  {
+   "path": "kernel_module/kuramoto_sched.h",
+   "source_path": "kernel_module/kuramoto_sched.h",
+   "size": 6901,
+   "source_sha256": "39e57b1e905608b2dddd40072574605b03608ad7d08d1281358a3fa7ab5e66b7",
+   "sha256": "39e57b1e905608b2dddd40072574605b03608ad7d08d1281358a3fa7ab5e66b7"
+  },
+  {
+   "path": "kernel_module/Makefile",
+   "source_path": "kernel_module/Makefile",
+   "size": 5142,
+   "source_sha256": "9ac47d7515a9ae139495569adcb49e3f0b8fca1b824f1596605f49fa6af73bd1",
+   "sha256": "9ac47d7515a9ae139495569adcb49e3f0b8fca1b824f1596605f49fa6af73bd1"
+  },
+  {
+   "path": "kernel_module/PERFORMANCE_IMPROVEMENTS.md",
+   "source_path": "kernel_module/PERFORMANCE_IMPROVEMENTS.md",
+   "size": 1952,
+   "source_sha256": "0365a1a1fad5e90c3f3f4d2d0e75494898d76502b1df65dce8082918d7a37704",
+   "sha256": "0365a1a1fad5e90c3f3f4d2d0e75494898d76502b1df65dce8082918d7a37704"
+  },
+  {
+   "path": "kernel_module/qis_decoder.c",
+   "source_path": "kernel_module/qis_decoder.c",
+   "size": 8335,
+   "source_sha256": "9dd1db2bc4c7c28534695daa8d91e98f8d7940704e8d6025875b710f728024f0",
+   "sha256": "9dd1db2bc4c7c28534695daa8d91e98f8d7940704e8d6025875b710f728024f0"
+  },
+  {
+   "path": "kernel_module/README.md",
+   "source_path": "kernel_module/README.md",
+   "size": 5606,
+   "source_sha256": "4462186fbefbcae6bbb5f19675015b989f0e132ca9035020adf0f745f00bd170",
+   "sha256": "4462186fbefbcae6bbb5f19675015b989f0e132ca9035020adf0f745f00bd170"
+  },
+  {
+   "path": "kernel_module/test_module.c",
+   "source_path": "kernel_module/test_module.c",
+   "size": 7215,
+   "source_sha256": "bb7fe20a454309ce33372f3c14c6934c582dda0a1133518734e63b668b7c424f",
+   "sha256": "bb7fe20a454309ce33372f3c14c6934c582dda0a1133518734e63b668b7c424f"
+  },
+  {
+   "path": "kernel_module/tridomain_bridge.c",
+   "source_path": "kernel_module/tridomain_bridge.c",
+   "size": 12108,
+   "source_sha256": "79d57c70fb8d56bb414250938be1f71fb4fe7d4504e368b5ae2ae3778b9a9ea5",
+   "sha256": "79d57c70fb8d56bb414250938be1f71fb4fe7d4504e368b5ae2ae3778b9a9ea5"
+  },
+  {
+   "path": "kernel_module/tridomain_bridge.h",
+   "source_path": "kernel_module/tridomain_bridge.h",
+   "size": 3506,
+   "source_sha256": "799f4cc16096ee654fe844b3059ca9050e93460664478462699b40f374a1f347",
+   "sha256": "799f4cc16096ee654fe844b3059ca9050e93460664478462699b40f374a1f347"
+  },
+  {
+   "path": "kernel_module/validate_kernel_module.py",
+   "source_path": "kernel_module/validate_kernel_module.py",
+   "size": 9726,
+   "source_sha256": "52c23daf5eebc3b4bdcf4715ab040eb0ec8aacdfd86a08a8ddef5f309594521b",
+   "sha256": "52c23daf5eebc3b4bdcf4715ab040eb0ec8aacdfd86a08a8ddef5f309594521b"
+  },
+  {
+   "path": "kernel_module/WAVELM_KURAMOTO_QIS.md",
+   "source_path": "kernel_module/WAVELM_KURAMOTO_QIS.md",
+   "size": 2586,
+   "source_sha256": "41c7bda95b41366de41f68c9cce892d6911917439ac9c40d1d32201a5d70e5a4",
+   "sha256": "41c7bda95b41366de41f68c9cce892d6911917439ac9c40d1d32201a5d70e5a4"
+  },
+  {
+   "path": "kernel_module/agent_os/admission.py",
+   "source_path": "kernel_module/agent_os/admission.py",
+   "size": 8490,
+   "source_sha256": "f74f0a3c476fb13d2337ba1e0780fae1667f6b9079e3bb6e32a72ed300824a7f",
+   "sha256": "f74f0a3c476fb13d2337ba1e0780fae1667f6b9079e3bb6e32a72ed300824a7f"
+  },
+  {
+   "path": "kernel_module/agent_os/artifacts.py",
+   "source_path": "kernel_module/agent_os/artifacts.py",
+   "size": 6865,
+   "source_sha256": "4795828d6c3e7d0cfb6282444a03a8e12f0a4f1dbff3863446a703b433d50481",
+   "sha256": "4795828d6c3e7d0cfb6282444a03a8e12f0a4f1dbff3863446a703b433d50481"
+  },
+  {
+   "path": "kernel_module/agent_os/computer.py",
+   "source_path": "kernel_module/agent_os/computer.py",
+   "size": 18777,
+   "source_sha256": "71d5314f2401bf67e424dd0c75bb013bfb7c5dd42bb53ce34072858fe7be5eb5",
+   "sha256": "71d5314f2401bf67e424dd0c75bb013bfb7c5dd42bb53ce34072858fe7be5eb5"
+  },
+  {
+   "path": "kernel_module/agent_os/experiment.py",
+   "source_path": "kernel_module/agent_os/experiment.py",
+   "size": 18257,
+   "source_sha256": "47d51c1f3ca23ad728961756adf985f7b5ad7ce23593d4e60deaf9524f9cb411",
+   "sha256": "47d51c1f3ca23ad728961756adf985f7b5ad7ce23593d4e60deaf9524f9cb411"
+  },
+  {
+   "path": "kernel_module/agent_os/experiment3.py",
+   "source_path": "kernel_module/agent_os/experiment3.py",
+   "size": 15996,
+   "source_sha256": "d46991e55db838236b3ea899b1209af8865af5999ce9efd177b0eaa5de665a39",
+   "sha256": "d46991e55db838236b3ea899b1209af8865af5999ce9efd177b0eaa5de665a39"
+  },
+  {
+   "path": "kernel_module/agent_os/harness.py",
+   "source_path": "kernel_module/agent_os/harness.py",
+   "size": 10685,
+   "source_sha256": "2aabc936170811b8bc843a7b46bcb2c27fd30737f4eab379da701d76234ac907",
+   "sha256": "2aabc936170811b8bc843a7b46bcb2c27fd30737f4eab379da701d76234ac907"
+  },
+  {
+   "path": "kernel_module/agent_os/market.py",
+   "source_path": "kernel_module/agent_os/market.py",
+   "size": 14837,
+   "source_sha256": "15c7d08bad7d3cb1b2655dca41463865a51097798ac29536c1e3846a31e5add8",
+   "sha256": "15c7d08bad7d3cb1b2655dca41463865a51097798ac29536c1e3846a31e5add8"
+  },
+  {
+   "path": "kernel_module/agent_os/README.md",
+   "source_path": "kernel_module/agent_os/README.md",
+   "size": 10165,
+   "source_sha256": "3060fa4d38daf05c02a1d1c71dc7b18163f80da7b630831df315b9cc728a5ac4",
+   "sha256": "3060fa4d38daf05c02a1d1c71dc7b18163f80da7b630831df315b9cc728a5ac4"
+  },
+  {
+   "path": "kernel_module/agent_os/taxonomy.py",
+   "source_path": "kernel_module/agent_os/taxonomy.py",
+   "size": 8154,
+   "source_sha256": "b210ee1510c9224d9ed398980f27227ae08bfd43817271f32b06dbdec428e4e0",
+   "sha256": "b210ee1510c9224d9ed398980f27227ae08bfd43817271f32b06dbdec428e4e0"
+  },
+  {
+   "path": "kernel_module/agent_os/__init__.py",
+   "source_path": "kernel_module/agent_os/__init__.py",
+   "size": 22,
+   "source_sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+   "sha256": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed"
+  },
+  {
+   "path": "kernel_module/agent_os/dsh/local-ollama.patch.yml",
+   "source_path": "kernel_module/agent_os/dsh/local-ollama.patch.yml",
+   "size": 2301,
+   "source_sha256": "03f580e6c1f3a8dad969bfa321991362c99d71f1ed3a6e563c02140e20d52682",
+   "sha256": "03f580e6c1f3a8dad969bfa321991362c99d71f1ed3a6e563c02140e20d52682"
+  },
+  {
+   "path": "kernel_module/agent_os/dsh/negative-control.patch.yml",
+   "source_path": "kernel_module/agent_os/dsh/negative-control.patch.yml",
+   "size": 423,
+   "source_sha256": "a542f4e4380c74ca6070be159b69bb881acb0d3bc86a0a0700c9dea9609bddc5",
+   "sha256": "a542f4e4380c74ca6070be159b69bb881acb0d3bc86a0a0700c9dea9609bddc5"
+  },
+  {
+   "path": "kernel_module/agent_os/dsh/ollama_gateway.py",
+   "source_path": "kernel_module/agent_os/dsh/ollama_gateway.py",
+   "size": 5080,
+   "source_sha256": "3b92ab1fb7e0e4440584ad4ac8872e16894b8fd6e5fcd43c9d0acb1535409d8c",
+   "sha256": "3b92ab1fb7e0e4440584ad4ac8872e16894b8fd6e5fcd43c9d0acb1535409d8c"
+  },
+  {
+   "path": "kernel_module/agent_os/dsh/README.md",
+   "source_path": "kernel_module/agent_os/dsh/README.md",
+   "size": 5125,
+   "source_sha256": "037872571c836c98ccdd6e1137773173fd2693486a2d917cf6ca11aadd58721a",
+   "sha256": "037872571c836c98ccdd6e1137773173fd2693486a2d917cf6ca11aadd58721a"
+  },
+  {
+   "path": "kernel_module/agent_os/dsh/via-gateway.patch.yml",
+   "source_path": "kernel_module/agent_os/dsh/via-gateway.patch.yml",
+   "size": 772,
+   "source_sha256": "7cd7968e042325562e55585a20de7c4fbaa9d15c7971e654d9fe71c73939a930",
+   "sha256": "7cd7968e042325562e55585a20de7c4fbaa9d15c7971e654d9fe71c73939a930"
+  },
+  {
+   "path": "kernel_module/host_tests/kuramoto_math_host_test.c",
+   "source_path": "kernel_module/host_tests/kuramoto_math_host_test.c",
+   "size": 10225,
+   "source_sha256": "b51f1e65c4e6f54be240b7208713e86ebc10ad8d69c08a0fadef56ae16285243",
+   "sha256": "b51f1e65c4e6f54be240b7208713e86ebc10ad8d69c08a0fadef56ae16285243"
+  },
+  {
+   "path": "kernel_module/host_tests/stub/linux/bug.h",
+   "source_path": "kernel_module/host_tests/stub/linux/bug.h",
+   "size": 59,
+   "source_sha256": "0d830db14a59b2bcebdb26e03705cdaa656f2edcc4dbe0a6c4c20fb4eeea2ab8",
+   "sha256": "0d830db14a59b2bcebdb26e03705cdaa656f2edcc4dbe0a6c4c20fb4eeea2ab8"
+  },
+  {
+   "path": "kernel_module/host_tests/stub/linux/kernel.h",
+   "source_path": "kernel_module/host_tests/stub/linux/kernel.h",
+   "size": 382,
+   "source_sha256": "0fb2ac00b5a5d924de7c2f000a3dedb59d5232c08d149d748415bd34533b0129",
+   "sha256": "0fb2ac00b5a5d924de7c2f000a3dedb59d5232c08d149d748415bd34533b0129"
+  },
+  {
+   "path": "kernel_module/host_tests/stub/linux/string.h",
+   "source_path": "kernel_module/host_tests/stub/linux/string.h",
+   "size": 85,
+   "source_sha256": "7c6cf98a35bc85d02f4a44ac304442cfdbc117a948bbc6f7910c22e51bc6260d",
+   "sha256": "7c6cf98a35bc85d02f4a44ac304442cfdbc117a948bbc6f7910c22e51bc6260d"
+  },
+  {
+   "path": "kernel_module/host_tests/stub/linux/types.h",
+   "source_path": "kernel_module/host_tests/stub/linux/types.h",
+   "size": 545,
+   "source_sha256": "5b84509248b602fedb76f9a8a90c4e8c38166483ba7d70e1571f5892959f7a26",
+   "sha256": "5b84509248b602fedb76f9a8a90c4e8c38166483ba7d70e1571f5892959f7a26"
+  },
+  {
+   "path": "weave-os-core/Cargo.toml",
+   "source_path": "weave-os-core/Cargo.toml",
+   "size": 317,
+   "source_sha256": "1628882120eb3519614ac0947a3654d70ff5ae66c52d787c2fb158ece34c1c11",
+   "sha256": "1628882120eb3519614ac0947a3654d70ff5ae66c52d787c2fb158ece34c1c11"
+  },
+  {
+   "path": "weave-os-core/src/ipc.rs",
+   "source_path": "weave-os-core/src/ipc.rs",
+   "size": 5333,
+   "source_sha256": "7606d29c769ce4ed94d19c46200a81437625b768e796d6170fb7ddc08daacfb5",
+   "sha256": "7606d29c769ce4ed94d19c46200a81437625b768e796d6170fb7ddc08daacfb5"
+  },
+  {
+   "path": "weave-os-core/src/lib.rs",
+   "source_path": "weave-os-core/src/lib.rs",
+   "size": 776,
+   "source_sha256": "68de01cd827502be179ee280f2eec9fe3791ddd61dd005aa6dc5a7f71447e930",
+   "sha256": "68de01cd827502be179ee280f2eec9fe3791ddd61dd005aa6dc5a7f71447e930"
+  },
+  {
+   "path": "weave-os-core/src/memory.rs",
+   "source_path": "weave-os-core/src/memory.rs",
+   "size": 4157,
+   "source_sha256": "74dca1a1c2f22864516bc4ef13aeffff9fdf914ebc9df8c2dd64be45e53ab032",
+   "sha256": "74dca1a1c2f22864516bc4ef13aeffff9fdf914ebc9df8c2dd64be45e53ab032"
+  },
+  {
+   "path": "weave-os-core/src/mt.rs",
+   "source_path": "weave-os-core/src/mt.rs",
+   "size": 3884,
+   "source_sha256": "2c4fe4290a3d97d07b3975aa9ecb1a941ab504511066493ac1d3d767c9c8ab90",
+   "sha256": "2c4fe4290a3d97d07b3975aa9ecb1a941ab504511066493ac1d3d767c9c8ab90"
+  },
+  {
+   "path": "weave-os-core/src/process.rs",
+   "source_path": "weave-os-core/src/process.rs",
+   "size": 5721,
+   "source_sha256": "fbf4b6b55c2e666f75b3abc6e95c251fe5fce84d9a104bcaae638b24c9c7b464",
+   "sha256": "fbf4b6b55c2e666f75b3abc6e95c251fe5fce84d9a104bcaae638b24c9c7b464"
+  },
+  {
+   "path": "weave-os-core/src/scheduler.rs",
+   "source_path": "weave-os-core/src/scheduler.rs",
+   "size": 10461,
+   "source_sha256": "e95d7c8edc629b81234595fc0d46e1020d15a6c29ee7f21f7826ed0983e6bfb7",
+   "sha256": "e95d7c8edc629b81234595fc0d46e1020d15a6c29ee7f21f7826ed0983e6bfb7"
+  },
+  {
+   "path": "weave-os-core/src/syscall.rs",
+   "source_path": "weave-os-core/src/syscall.rs",
+   "size": 24207,
+   "source_sha256": "b12bcf07080675898c37f7a6b3f2c6b23de90af5588e59c0e74378b284944f68",
+   "sha256": "b12bcf07080675898c37f7a6b3f2c6b23de90af5588e59c0e74378b284944f68"
+  },
+  {
+   "path": "weave-os-core/src/bin/scenario.rs",
+   "source_path": "weave-os-core/src/bin/scenario.rs",
+   "size": 5355,
+   "source_sha256": "18ea9041a9dbb2a6f70d53979939d52ad45a80dc419a7f43c756fc8ea7f7beb4",
+   "sha256": "18ea9041a9dbb2a6f70d53979939d52ad45a80dc419a7f43c756fc8ea7f7beb4"
+  },
+  {
+   "path": "weave-os-core/src/bin/serve.rs",
+   "source_path": "weave-os-core/src/bin/serve.rs",
+   "size": 6790,
+   "source_sha256": "506cbb24c3b17a88950d6858f662a10833d3e38f146eb4db1765846baf872d87",
+   "sha256": "506cbb24c3b17a88950d6858f662a10833d3e38f146eb4db1765846baf872d87"
+  },
+  {
+   "path": "weave-os-core/tests/kernel_parity.rs",
+   "source_path": "weave-os-core/tests/kernel_parity.rs",
+   "size": 6849,
+   "source_sha256": "1641a09af00bb88b3ff6752940da48d1af1bdb04a56e7fc4ac64f5242b890e50",
+   "sha256": "1641a09af00bb88b3ff6752940da48d1af1bdb04a56e7fc4ac64f5242b890e50"
+  },
+  {
+   "path": "weave-os-kernel/boot.S",
+   "source_path": "weave-os-kernel/boot.S",
+   "size": 2914,
+   "source_sha256": "18e2de23a161e8815696041cbf8214ea8223de4c9a93c4d15e81815f384ee804",
+   "sha256": "18e2de23a161e8815696041cbf8214ea8223de4c9a93c4d15e81815f384ee804"
+  },
+  {
+   "path": "weave-os-kernel/Cargo.toml",
+   "source_path": "weave-os-kernel/Cargo.toml",
+   "size": 727,
+   "source_sha256": "32df8fb60b05588f28755327b818ddaeb7276fbd9ab6578b981ff80964547146",
+   "sha256": "32df8fb60b05588f28755327b818ddaeb7276fbd9ab6578b981ff80964547146"
+  },
+  {
+   "path": "weave-os-kernel/linker.ld",
+   "source_path": "weave-os-kernel/linker.ld",
+   "size": 804,
+   "source_sha256": "904f5492734ce371ae7fbcf2dcb71721148e4807c90f6df7d6bd9010857ec0fd",
+   "sha256": "904f5492734ce371ae7fbcf2dcb71721148e4807c90f6df7d6bd9010857ec0fd"
+  },
+  {
+   "path": "weave-os-kernel/Makefile",
+   "source_path": "weave-os-kernel/Makefile",
+   "size": 3201,
+   "source_sha256": "7b36d74cb801b02b18b6ab5882ed214c5617dc4818eda39284817d72e3041d64",
+   "sha256": "7b36d74cb801b02b18b6ab5882ed214c5617dc4818eda39284817d72e3041d64"
+  },
+  {
+   "path": "weave-os-kernel/README.md",
+   "source_path": "weave-os-kernel/README.md",
+   "size": 1755,
+   "source_sha256": "40ce8be4a886c356499beb6365268b2fe380427ce0a21532fffb4e4bf1c82dc4",
+   "sha256": "40ce8be4a886c356499beb6365268b2fe380427ce0a21532fffb4e4bf1c82dc4"
+  },
+  {
+   "path": "weave-os-kernel/x86_64-weaveos.json",
+   "source_path": "weave-os-kernel/x86_64-weaveos.json",
+   "size": 452,
+   "source_sha256": "0699a05f833d16da97c9e7dc9c13e947853036d44500017b827cee99637b11dd",
+   "sha256": "0699a05f833d16da97c9e7dc9c13e947853036d44500017b827cee99637b11dd"
+  },
+  {
+   "path": "weave-os-kernel/src/idt.rs",
+   "source_path": "weave-os-kernel/src/idt.rs",
+   "size": 17380,
+   "source_sha256": "217943997b87f7ffc65094579703f1f9f4738594d0f379baac444a6b225e9ce7",
+   "sha256": "217943997b87f7ffc65094579703f1f9f4738594d0f379baac444a6b225e9ce7"
+  },
+  {
+   "path": "weave-os-kernel/src/io.rs",
+   "source_path": "weave-os-kernel/src/io.rs",
+   "size": 2515,
+   "source_sha256": "adab9f6827e82f6bb1f7681eade94cc3a467ec59bf3aec0d995ff296ba71f5bb",
+   "sha256": "adab9f6827e82f6bb1f7681eade94cc3a467ec59bf3aec0d995ff296ba71f5bb"
+  },
+  {
+   "path": "weave-os-kernel/src/kb.rs",
+   "source_path": "weave-os-kernel/src/kb.rs",
+   "size": 2932,
+   "source_sha256": "a86fd95f765bc5e9516b55f35f6ab1d26ccb6bbea2553291c2b31c8cce350e7b",
+   "sha256": "a86fd95f765bc5e9516b55f35f6ab1d26ccb6bbea2553291c2b31c8cce350e7b"
+  },
+  {
+   "path": "weave-os-kernel/src/main.rs",
+   "source_path": "weave-os-kernel/src/main.rs",
+   "size": 13200,
+   "source_sha256": "c186476f6f75874e49c475e597aa73d2b228ddb40a160a4cb2d78c3053536f67",
+   "sha256": "c186476f6f75874e49c475e597aa73d2b228ddb40a160a4cb2d78c3053536f67"
+  },
+  {
+   "path": "weave_os_kernel/boot.S",
+   "source_path": "weave_os_kernel/boot.S",
+   "size": 658,
+   "source_sha256": "9c9c653c931987c17a3b1f09febc79f850196e9aaec6bf128e388d6db6756afb",
+   "sha256": "9c9c653c931987c17a3b1f09febc79f850196e9aaec6bf128e388d6db6756afb"
+  },
+  {
+   "path": "weave_os_kernel/idt.c",
+   "source_path": "weave_os_kernel/idt.c",
+   "size": 8534,
+   "source_sha256": "5047dcd1fb03d7eff79f65cccdeaa130e710a4e9f166d6697ebce58016285233",
+   "sha256": "5047dcd1fb03d7eff79f65cccdeaa130e710a4e9f166d6697ebce58016285233"
+  },
+  {
+   "path": "weave_os_kernel/idt.S",
+   "source_path": "weave_os_kernel/idt.S",
+   "size": 1911,
+   "source_sha256": "8b758116e9dfe143ef2b563a24a3939246933b11e67a018f6e571f37fb781669",
+   "sha256": "8b758116e9dfe143ef2b563a24a3939246933b11e67a018f6e571f37fb781669"
+  },
+  {
+   "path": "weave_os_kernel/kb.c",
+   "source_path": "weave_os_kernel/kb.c",
+   "size": 1637,
+   "source_sha256": "2be9278e52ae5ba57beda28adece68153a195040ee3e11ecc7e0f2087db1cbdf",
+   "sha256": "2be9278e52ae5ba57beda28adece68153a195040ee3e11ecc7e0f2087db1cbdf"
+  },
+  {
+   "path": "weave_os_kernel/kmain.c",
+   "source_path": "weave_os_kernel/kmain.c",
+   "size": 11479,
+   "source_sha256": "bab65b18e07a41c0d8357f21b52d536e8b76c07b40cc82e330839a229b949d90",
+   "sha256": "bab65b18e07a41c0d8357f21b52d536e8b76c07b40cc82e330839a229b949d90"
+  },
+  {
+   "path": "weave_os_kernel/Makefile",
+   "source_path": "weave_os_kernel/Makefile",
+   "size": 2872,
+   "source_sha256": "9de0dc0b347c9bace02c7fa6adaf7535530d350061957bcce44cbed8cb2c6e25",
+   "sha256": "9de0dc0b347c9bace02c7fa6adaf7535530d350061957bcce44cbed8cb2c6e25"
+  }
+ ]
+}

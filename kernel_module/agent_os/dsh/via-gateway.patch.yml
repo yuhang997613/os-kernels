@@ -1,0 +1,27 @@
+# agent_os/dsh/via-gateway.patch.yml
+#
+# 经本地网关路由到 Ollama. 适用于不支持工具调用的模型
+# (llama3:8b): 网关剥掉 tools 字段, 让 DSH 的 agent 循环能跑完.
+#
+# 先启动网关:
+#   python agent_os/dsh/ollama_gateway.py --port 11500 --strip-tools --log <log>
+
+- id: settings
+  disabled: true
+- id: llm-pi-ai
+  config:
+    providers:
+      ollama-gw:
+        displayName: Local gateway (agent_os)
+        api: openai-completions
+        baseURL: http://127.0.0.1:11500/v1
+        apiKeyEnv: OLLAMA_API_KEY
+        models:
+          - id: llama3:8b
+            name: Llama 3 8B (local, via gateway)
+            contextWindow: 8192
+            maxTokens: 2048
+- id: agent-default-model
+  config:
+    provider: ollama-gw
+    model: llama3:8b

@@ -1,0 +1,18 @@
+- id: settings
+  disabled: true
+- id: llm-pi-ai
+  config:
+    providers:
+      dead-route:
+        displayName: Dead port control
+        api: openai-completions
+        baseURL: http://127.0.0.1:19999/v1
+        apiKeyEnv: OLLAMA_API_KEY
+        models:
+          - id: llama3:8b
+            contextWindow: 8192
+            maxTokens: 2048
+- id: agent-default-model
+  config:
+    provider: dead-route
+    model: llama3:8b
