@@ -1,6 +1,13 @@
 name: ci
+
 on: [push, pull_request]
+
+permissions:
+  contents: read
+
 jobs:
+  # Cheap and always meaningful: the export manifest, Python syntax and
+  # README links. This is the check the repository already shipped.
   verify:
     runs-on: ubuntu-latest
     steps:
@@ -8,6 +15,86 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - uses: dtolnay/rust-toolchain@stable
       - name: Repository self-check
         run: python verify.py
+
+  # The hosted OS core is stable Rust with zero dependencies, so this is the
+  # one Rust build that must always be green.
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Resolve workspace offline
+        run: cargo metadata --offline --format-version 1 > /dev/null
+      - name: Run core tests (MT19937 + kernel parity)
+        run: cargo test --offline
+      - name: Deterministic scenario
+        run: cargo run --offline --quiet --bin scenario
+      - name: Service protocol smoke test
+        run: |
+          printf 'ping\nspawn svc user 3\nsched_alloc 1 6 wave_moe\nmem_stats\nexit\n' \
+            | cargo run --offline --quiet --bin serve | tee /tmp/serve.out
+          grep -q '^OK pong$' /tmp/serve.out
+          grep -q '^OK pid=3 state=READY$' /tmp/serve.out
+          grep -q '^OK serve-exit$' /tmp/serve.out
+
+  # Real compile + execution of the fixed-point math on the host, plus the
+  # textual lint and the honest build-status marker. No kernel tree needed.
+  kernel-module-host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Textual module lint (48 checks; not build evidence)
+        run: make -C kernel_module lint-text
+      - name: Compile and run the C math host test (23 assertions)
+        run: make -C kernel_module host-test
+      - name: Report whether a .ko build is possible here
+        run: make -C kernel_module build-status
+
+  # Advisory: the freestanding kernel needs nightly + rust-src and the custom
+  # target. The committed weave-os-kernel/Makefile is missing --target and
+  # -Z build-std, so the verified invocation is spelled out here (see
+  # docs/REVIEW.md F-03). Nightly churn can break this without any change in
+  # the repository, hence continue-on-error.
+  kernel-image:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+        with:
+          components: rust-src
+      - name: Build freestanding x86_64 kernel (advisory)
+        working-directory: weave-os-kernel
+        run: |
+          as --64 boot.S -o boot.o
+          RUSTFLAGS="-C link-arg=-Tlinker.ld -C link-arg=-nostdlib -C link-arg=-static -C link-arg=$PWD/boot.o -C force-frame-pointers=yes" \
+            cargo +nightly build --release --target x86_64-weaveos.json \
+              -Zjson-target-spec -Zbuild-std=core,panic_abort
+          test -f target/x86_64-weaveos/release/weave-os-kernel
+          objcopy -O binary target/x86_64-weaveos/release/weave-os-kernel kernel.bin
+          ls -l target/x86_64-weaveos/release/weave-os-kernel kernel.bin
+      - name: Upload kernel image
+        uses: actions/upload-artifact@v4
+        with:
+          name: weave-os-kernel-bin
+          path: weave-os-kernel/kernel.bin
+          if-no-files-found: warn
+
+  # Advisory: 32-bit freestanding C kernel. Boots in QEMU (verified locally)
+  # but needs -m32 support on the runner, which is not guaranteed.
+  c-kernel:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the i686 microkernel (advisory)
+        run: |
+          make -C weave_os_kernel
+          test -f weave_os_kernel/weave_os_kernel.elf
+          test -f weave_os_kernel/weave_os_kernel.bin
+          ls -l weave_os_kernel/weave_os_kernel.elf weave_os_kernel/weave_os_kernel.bin
