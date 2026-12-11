@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/yuhang997613/os-kernels/actions/workflows/ci.yml/badge.svg)](https://github.com/yuhang997613/os-kernels/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> One repository, one subproject — part of a [open research portfolio](https://github.com/yuhang997613/research-portfolio).
+> One repository, one subproject — part of an [open research portfolio](https://github.com/yuhang997613/research-portfolio).
 
 Two bare-metal microkernels, a hosted Rust OS core, a Linux `sched_class`
 prototype, and the Python tooling that tests them — extracted from the
